@@ -44,8 +44,7 @@ RSA relies on a **trapdoor function**—an operation that is easy to compute in 
 
 ---
 
-## RSA in CTFs & Cheat Sheet
-
+ 
 ### Standard CTF Variables
 When solving RSA challenges, problems almost always use these exact variable names:
 * `p`, `q` — The two secret prime numbers.
@@ -59,7 +58,29 @@ When solving RSA challenges, problems almost always use these exact variable nam
 * **RsaCtfTool:** Automated tool for attacking weak RSA implementations (small $e$, factorable $n$, Wiener's attack, etc.).
 * **rsatool:** Useful for generating private keys when given $p$, $q$, and $e$.
 
-### Quick Revision Takeaways
-* **Public Key = Encrypt** | **Private Key = Decrypt** (for confidentiality).
-* Asymmetric encryption is only used to exchange keys; symmetric encryption handles the bulk data.
-* Breaking RSA requires factoring $n$ back into $p$ and $q$ to compute $\phi(n)$ and derive $d$.
+
+# <p align="center"> Diffie-Hellman Key Exchange </p>
+
+## Overview
+Diffie-Hellman (DH) key exchange lets two parties establish a shared secret over an insecure channel without a pre-existing shared secret or exposing the key to eavesdroppers[cite: 5]. The resulting secret can then be used as a symmetric encryption key[cite: 5].
+
+## Core Intuition
+* **Paint-mixing analogy:** Alice and Bob share a base color, mix in their private colors, swap mixtures, and add their own private color again; observers see only the mixtures and cannot separate them[cite: 5].
+* **Assumptions:** Combining secrets is practically irreversible, and combination order does not affect the final result[cite: 5].
+
+## Protocol Walkthrough
+1. **Public parameters:** Agree on prime $p$ and generator $g$ (example: $p = 29$, $g = 3$)[cite: 5, 6].
+2. **Private keys:** Alice picks $a = 13$; Bob picks $b = 15$ (never shared)[cite: 5, 6].
+3. **Compute public keys:** Alice computes $A = g^a \bmod p = 19$; Bob computes $B = g^b \bmod p = 26$[cite: 5, 6].
+4. **Exchange:** Send $A$ and $B$ over the channel[cite: 5, 6].
+5. **Shared secret:** Alice computes $B^a \bmod p = 10$ and Bob computes $A^b \bmod p = 10$, matching $g^{ab} \bmod p$[cite: 5, 6].
+
+## Quick Calculation Reference
+* **Public keys:** Alice uses $g^a \bmod p$; Bob uses $g^b \bmod p$[cite: 6].
+* **Shared secret:** Alice uses $B^a \bmod p$; Bob uses $A^b \bmod p$[cite: 6].
+* **CLI helper:** Use Python's `pow(base, exponent, modulus)` rather than basic calculators to avoid rounding errors (for example, `python3 -c "print(pow(3, 13, 29))"`)[cite: 6].
+
+## DH + RSA in Real Systems
+* **DH:** Handles key agreement[cite: 6].
+* **RSA:** Supports digital signatures, authentication, and identity verification to help counter man-in-the-middle attacks[cite: 6].
+* **Security note:** Example values are intentionally small; production deployments require much larger parameters[cite: 5, 6].
