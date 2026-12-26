@@ -1,6 +1,6 @@
 # <p align="center"> Asymmetric Cryptography & RSA </p>
 
-## 1. Hybrid Encryption (Key Exchange)
+## Hybrid Encryption (Key Exchange)
 Asymmetric encryption is mathematically heavy and significantly slower than symmetric encryption. In practice, systems use **hybrid encryption**:
 * **Asymmetric encryption** is used once at the start of a session to securely negotiate and share a symmetric key.
 * **Symmetric encryption** is then used for the rest of the communication to maintain high speed.
@@ -16,7 +16,7 @@ Asymmetric encryption is mathematically heavy and significantly slower than symm
 
 ---
 
-## 2. How RSA Works
+# <p align="center"> RSA </p>
 **RSA** is an asymmetric encryption algorithm that allows secure data transmission over insecure networks. 
 
 ### The Core Math: Prime Factorization
@@ -44,7 +44,7 @@ RSA relies on a **trapdoor function**—an operation that is easy to compute in 
 
 ---
 
-## 3. RSA in CTFs & Cheat Sheet
+## RSA in CTFs & Cheat Sheet
 
 ### Standard CTF Variables
 When solving RSA challenges, problems almost always use these exact variable names:
