@@ -1,4 +1,4 @@
-/t/t/t/t/t # Asymmetric Cryptography & RSA
+<p align="center"> # Asymmetric Cryptography & RSA </p>
 
 ## 1. Hybrid Encryption (Key Exchange)
 Asymmetric encryption is mathematically heavy and significantly slower than symmetric encryption. In practice, systems use **hybrid encryption**:
